@@ -70,25 +70,25 @@ export const processSteps: readonly ProcessStep[] = [
     step: "01",
     title: "Discover",
     body: "Talk to the people who have the problem before deciding what to build.",
-    example: "Croqet: 12 interviews, watching people crochet, and picking up a hook myself.",
+    example: "Heace: from news of runners collapsing at JAKIM 2026 to an interview with a race organizer.",
   },
   {
     step: "02",
     title: "Define",
     body: "Narrow the problem until one thing is worth solving first.",
-    example: "Coughie: from “patients describe symptoms badly” to “coughs at night go unseen”.",
+    example: "rèlic: from “it depends on the person” to one pattern: friendships fade when nothing tangible holds them.",
   },
   {
     step: "03",
     title: "Build",
     body: "Pick an architecture the team can ship and the product can grow on.",
-    example: "Heace: watchOS + iOS apps on HealthKit and Supabase, 11 core features.",
+    example: "Coughie: an adaptive noise gate and a cough filter in front of the dry/wet model, all on-device.",
   },
   {
     step: "04",
     title: "Validate",
     body: "Put it in front of users again and let the feedback change the plan.",
-    example: "Croqet: concept testing killed the tripod idea; the second concept held up."
+    example: "Croqet: concept testing killed the tripod idea; the photo-based redesign held up.",
   },
 ];
 
