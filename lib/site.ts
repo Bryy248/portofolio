@@ -1,0 +1,153 @@
+// TODO(brian): replace with the custom domain once it's connected.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://brianchang.dev";
+
+export const site = {
+  name: "Brian Chang",
+  headline: "iOS engineer with a product mindset, from user research to App Store.",
+  description:
+    "Brian Chang is an iOS engineer who thinks like a product person: user research, product ownership, and shipped apps for iOS, watchOS, and macOS.",
+  bio: "Final-year Computer Science student at BINUS University. I lead small teams from user research to shipped iOS, watchOS, and macOS apps, switching between Product Owner, Tech Lead, and ML Engineer as the product needs.",
+  email: "brian.chang@binus.ac.id",
+  cv: "/docs/brian-chang-cv.pdf",
+  links: {
+    linkedin: "https://www.linkedin.com/in/brian-chang-bryy248/",
+    github: "https://github.com/Bryy248",
+  },
+} as const;
+
+export const homeSections = [
+  { id: "intro", label: "Intro" },
+  { id: "process", label: "How I work" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "awards", label: "Awards" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+export type HomeSectionId = (typeof homeSections)[number]["id"];
+
+type SkillGroup = { title: string; kind: "product" | "engineering"; items: readonly string[] };
+
+export const skillGroups: readonly SkillGroup[] = [
+  {
+    title: "Product",
+    kind: "product",
+    items: ["User research", "Personas", "Concept & usability testing", "Prioritisation", "Roadmapping"],
+  },
+  { title: "Mobile", kind: "engineering", items: ["Swift", "SwiftUI", "iOS", "watchOS", "macOS", "HealthKit"] },
+  {
+    title: "ML & Data",
+    kind: "engineering",
+    items: ["Python", "scikit-learn", "OpenCV", "NumPy", "Machine Learning"],
+  },
+  { title: "Web", kind: "engineering", items: ["React", "TypeScript", "JavaScript", "HTML/CSS"] },
+  { title: "Databases", kind: "engineering", items: ["PostgreSQL", "Supabase", "MySQL"] },
+  { title: "Tools", kind: "engineering", items: ["Git/GitHub", "Xcode", "Figma"] },
+];
+
+type Award = { place: string; event: string; year: number; certificate: string };
+
+export const awards: readonly Award[] = [
+  {
+    place: "3rd Place",
+    event: "Equity Research, Gemilang KSPM Fair",
+    year: 2025,
+    certificate: "/docs/cert-gemilang-kspm-equity-research.pdf",
+  },
+  {
+    place: "3rd Place",
+    event: "Stockprime Trading Competition",
+    year: 2025,
+    certificate: "/docs/cert-stockprime-trading.pdf",
+  },
+  { place: "Finalist", event: "BRIN AIdeaNation", year: 2025, certificate: "/docs/cert-brin-aideanation.pdf" },
+];
+
+type ProcessStep = { step: string; title: string; body: string; example: string };
+
+export const processSteps: readonly ProcessStep[] = [
+  {
+    step: "01",
+    title: "Discover",
+    body: "Talk to the people who have the problem before deciding what to build.",
+    example: "Croqet: 12 interviews, watching people crochet, and picking up a hook myself.",
+  },
+  {
+    step: "02",
+    title: "Define",
+    body: "Narrow the problem until one thing is worth solving first.",
+    example: "Coughie: from “patients describe symptoms badly” to “coughs at night go unseen”.",
+  },
+  {
+    step: "03",
+    title: "Build",
+    body: "Pick an architecture the team can ship and the product can grow on.",
+    example: "Heace: watchOS + iOS apps on HealthKit and Supabase, 11 core features.",
+  },
+  {
+    step: "04",
+    title: "Validate",
+    body: "Put it in front of users again and let the feedback change the plan.",
+    example: "Croqet: concept testing killed the tripod idea; the second concept held up."
+  },
+];
+
+type Relationship = "Mentor" | "Supervisor" | "Teammate" | "Lecturer";
+
+export type Testimonial = {
+  relationship: Relationship;
+  /** null = placeholder. Placeholders render in dev only. */
+  quote: string | null;
+  name: string | null;
+  role: string | null;
+  /** Optional 1:1 photo in /public/images/people/. Initials are shown without one. */
+  avatar: string | null;
+  /** Optional LinkedIn URL so readers can verify the person. */
+  link: string | null;
+  /** false = a draft written for the person to edit or approve. Only approved quotes ship to production. */
+  approved: boolean;
+  /** Dev-only hint: who to ask and what to ask them about. */
+  hint: string;
+};
+
+// TODO(brian): send each draft to the person, replace it with the words they approve, then set approved: true.
+export const testimonials: readonly Testimonial[] = [
+  {
+    relationship: "Mentor",
+    quote:
+      "Brian doesn't start with the solution. On Croqet he pushed for interviews and watching people crochet before any code, and when concept testing showed the first idea wasn't working, he changed direction without hesitating. Letting research make the call is a rare habit in a student developer.",
+    name: "Haryanto Salim",
+    role: null,
+    avatar: null,
+    link: null,
+    approved: false,
+    hint: "A mentor who saw your product process: how you run research and turn it into decisions.",
+  },
+  {
+    relationship: "Teammate",
+    quote:
+      "With Brian as our lead, I always knew what I was responsible for and why it mattered. He split the work clearly, unblocked us fast, and still made time to help when something got hard. We shipped everything we planned.",
+    name: "Haikal Izzanour",
+    role: null,
+    avatar: null,
+    link: null,
+    approved: false,
+    hint: "A teammate: what it was like to be led by you as PO or Tech Lead.",
+  },
+  {
+    relationship: "Supervisor",
+    quote:
+      "Brian is someone you can hand responsibility to and stop worrying. Whether he's mentoring first-year students or leading a project team, he follows through, asks for feedback, and acts on it. I've watched him grow from a dependable member into a leader others rely on.",
+    name: "Octavianus Gandjaja",
+    role: "Personal Mentor",
+    avatar: null,
+    link: null,
+    approved: false,
+    hint: "A supervisor or personal mentor: your reliability, leadership, and growth.",
+  },
+];
+
+export const realTestimonials = testimonials.filter(
+  (testimonial): testimonial is Testimonial & { quote: string; name: string } =>
+    testimonial.approved && testimonial.quote !== null && testimonial.name !== null,
+);

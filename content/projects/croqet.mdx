@@ -1,0 +1,75 @@
+## TL;DR
+
+<TLDR>
+Crochet beginners kept losing count and guessing the next stitch. As Project Manager and Product Owner, I led the team from 12 user interviews, through a first concept that failed testing, to a SwiftUI prototype that checks stitch counts and points to the next hole.
+</TLDR>
+
+## Problem
+
+Learning to crochet is surprisingly disorienting. Two small things trip beginners up constantly: losing track of how many stitches they've made, and not knowing which hole to stitch into next. Most end up guessing, and guessing wrong chips away at their confidence fast.
+
+## Research
+
+Rather than assume what beginners needed, I started from the people who crochet. I interviewed **12 people**, from complete beginners to experienced practitioners, so I could see where the struggle starts and how it fades with experience.
+
+Interviews only tell you what people remember, so I also **watched them crochet**: beginners and practitioners side by side, to see where their hands paused and where they started guessing. Finally, I **picked up a hook myself**. Getting lost in my own rows made the pain points much easier to understand than any transcript.
+
+From these sessions we built user personas and mapped the pain points beginners hit in their first projects.
+
+## Insight
+
+- **Losing count** of stitches came up again and again.
+- **Not knowing which hole comes next** left beginners guessing, and wrong guesses hurt their confidence.
+
+## Decisions & trade-offs
+
+<Decision
+  title="Dropping the tripod concept"
+  context="Our first concept put the phone on a tripod, pointed at the user's hands. They'd load the YouTube tutorial they were following, and the app would compare their hand movements with the video live."
+  options={[
+    "Live hand-movement comparison against a tutorial video, with a tripod setup",
+    "Photo-based stitch counting and next-hole guidance",
+  ]}
+  choice="Photo-based stitch counting and next-hole guidance"
+>
+  Concept testing showed that people crochet in their spare moments: lying in bed, or on the way somewhere. Nobody sets up a tripod in those moments, so the first concept didn't make crocheting any easier in real life. Polishing it would have meant perfecting the wrong answer. We went back to the two core problems, losing count and finding the next hole, and designed a solution that only needs a photo of the piece, then tested again until it really helped.
+</Decision>
+
+## Solution
+
+Croqet turns a crochet project into a structured set of rows, then helps with the two moments beginners get stuck. I also built part of the SwiftUI front-end.
+
+- **Projects and rows:** set the project length in chains, add rows with their stitch type, and work through them in order. Each row shows its progress against the target.
+- **Stitch Counter:** marks each stitch on a photo of the piece and checks the count against the row's target.
+- **Next Hole Finder:** points to exactly where the next stitch goes.
+
+<ImageGallery
+  label="Croqet screenshots"
+  shots={[
+    {
+      src: "/images/projects/croqet/new-project.png",
+      alt: "Project details screen with rows, stitch types, and progress per row",
+      caption: "A project broken into rows, each with its stitch type and progress.",
+    },
+    {
+      src: "/images/projects/croqet/stitch-counter.png",
+      alt: "Stitch Counter marking each stitch on a photo of a crochet pouch, showing 24 of 24 stitches",
+      caption: "Stitch Counter checks the count against the row's target.",
+    },
+    {
+      src: "/images/projects/croqet/next-hole.png",
+      alt: "Next Hole Finder with a red arrow pointing to the next hole on the crochet pouch",
+      caption: "Next Hole Finder points to where the next stitch goes.",
+    },
+  ]}
+/>
+
+## Results
+
+- The tripod concept was dropped after concept testing showed it didn't fit how people actually crochet.
+- The second solution held up in testing and became a working SwiftUI app.
+- Built by a team of 6 in one month, and released to testers on TestFlight.
+
+## Reflection
+
+Croqet was my first product research project, and my first time leading one. The biggest lesson was that the real problem rarely sits where you first assume it is. You find it by talking to people, watching them work, and trying the thing yourself. Our first concept came from that research and still missed, which taught me that a solution is only right when it actually makes things easier for the user, not when it looks good on paper. Leading the team through that pivot showed me what a product lead is really for: keeping everyone close to the user, being honest when something isn't working, and steering toward the solution that genuinely helps.

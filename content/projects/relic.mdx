@@ -1,0 +1,118 @@
+---
+title: rèlic
+summary: Turns hangouts with friends into a shared scrapbook.
+role: [Product Research, iOS Developer]
+platform: [iOS]
+team: "5 people"
+duration: "2.5 months"
+cover: null
+app_store: https://apps.apple.com/id/app/r%C3%A8lic/id6835803670
+order: 4
+---
+
+{/* Frontmatter is skipped by remark-frontmatter; the site reads metadata from lib/projects.ts. */}
+
+## TL;DR
+
+<TLDR>
+Friendships often drift apart without any conflict at all. After interviewing and concept testing with friend groups, and dropping a first concept that didn't fit, our team built rèlic: a shared camera roll for hangouts that turns into a scrapbook friends decorate together. I worked on the product research and the iOS side, especially the camera and the PencilKit scrapbook.
+</TLDR>
+
+## Problem
+
+Our team came from different fields and different universities, but we shared one value: connection. We started by asking what connection looks like in everyday life, and that led us to friendship, and to one question in particular:
+
+> Why do friendships drift apart without any conflict?
+
+## Research
+
+This was the hardest part of the project. Friendship is a social-science topic, and almost every answer was some version of "it depends on the person."
+
+- **6 in-depth interviews** to dig into the problem: how friendships fade, and what people do to keep them alive.
+- **12 people in concept testing** for our first solution.
+- **6 more in concept testing** for the redesigned solution.
+
+Every story was different, but after many rounds of synthesis we found the common thread and the patterns behind it.
+
+## Insight
+
+- **Friendships fade when there's nothing tangible holding them.** There's no conflict to resolve, just less and less to share, until the friendship quietly slips away.
+- **Hangout photos are taken, then forgotten.** Plenty of photos get taken when friends hang out, but they stay in someone's gallery and never become something the group shares.
+- **Rituals keep friendships going.** Something friends do together again and again gives them a reason to keep meeting.
+
+## Decisions & trade-offs
+
+<Decision
+  title="Dropping our first concept"
+  context="Our first solution was built around attachment styles, alongside Locket-style photo sharing and a mood log so friends could notice when someone needed them and reach out."
+  options={[
+    "Keep refining the first concept",
+    "Redesign around shared hangout photos and a collaborative scrapbook",
+  ]}
+  choice="Redesign around shared hangout photos and a collaborative scrapbook"
+>
+  Concept testing with 12 people showed the first solution didn't fit the problem well enough. We went back to the insights: friendships need something tangible, and hangout photos were already there, just stuck in galleries. Turning those photos into a scrapbook the group makes together gives the friendship a physical-feeling keepsake and a ritual to repeat. We tested the new concept with 6 more people, and it fit much better.
+</Decision>
+
+<Decision
+  title="A shared roll instead of one photographer"
+  context="Photos from a hangout stay with whoever took them."
+  options={["Each person shares photos after the hangout", "Everyone shoots into one shared roll"]}
+  choice="Everyone shoots into one shared roll"
+>
+  Friends join the same roll with a roll code or invite link, so every photo belongs to the group from the start.
+</Decision>
+
+<Decision
+  title="A limited roll, revealed at the end"
+  context="A normal camera lets everyone shoot endlessly and check every photo right away, which is how hangout photos end up as hundreds of forgotten shots in a gallery."
+  options={["Unlimited shots with instant preview", "A fixed roll of 24, 36, 48, or 72 shots, revealed when it's used up"]}
+  choice="A fixed roll of 24, 36, 48, or 72 shots, revealed when it's used up"
+>
+  We borrowed both rules from disposable film cameras. A film roll has a set number of exposures, so every shot counts. And nobody sees the photos until the roll is finished and printed, so the reveal becomes a moment the group shares. In rèlic, finishing the roll is what unlocks the scrapbook, which gives friends a reason to meet, shoot, and open the photos together again.
+</Decision>
+
+<Figure
+  src="/images/projects/relic/camera.png"
+  alt="Landscape disposable-style camera with a live viewfinder, shutter button, zoom wheel, and a counter showing 23 shots left"
+  caption="The in-app camera: a live viewfinder, but the shots stay hidden, and the counter shows how much of the roll is left."
+  width={2622}
+  height={1206}
+/>
+
+## Solution
+
+rèlic is a friendship app that makes sharing hangout photos better and turns them into a scrapbook the group builds together.
+
+- **Shared roll:** create a roll, pick 24, 36, 48, or 72 shots, and invite friends with a code or link.
+- **Disposable-style camera** inside the app. Photos are only revealed once the roll is used up.
+- **Collaborative scrapbook:** after the reveal, the group decorates pages together in real time with photos in polaroid frames, washi tape stickers, captions, and Apple Pencil handwriting.
+- **Accessibility:** supports Larger Text (Dynamic Type) and Reduce Motion.
+
+Besides the research, I worked on the tech side, especially the camera feature and the scrapbook editor built on PencilKit.
+
+<ImageGallery
+  label="rèlic screenshots"
+  shots={[
+    {
+      src: "/images/projects/relic/create-roll.png",
+      alt: "Create Roll screen with a roll name field and a film strip to pick 24, 36, 48, or 72 shots",
+      caption: "Setting up a shared roll: name it and pick 24, 36, 48, or 72 shots.",
+    },
+    {
+      src: "/images/projects/relic/scrapbook.png",
+      alt: "Scrapbook editor showing an open two-page spread with a pencil tool, undo, redo, and collaborators",
+      caption: "The scrapbook editor, where friends decorate the pages together in real time.",
+    },
+  ]}
+/>
+
+## Results
+
+- The first concept was dropped after concept testing with 12 people; the redesigned concept fit much better in a second round with 6.
+- Iterated from a mid-fi design to a working iOS app with a shared camera roll and a real-time collaborative PencilKit scrapbook.
+- Released on the App Store.
+
+## Reflection
+
+rèlic taught me how to do research when there's no single right answer. With friendship, everyone's story is different, and it was tempting to give up on finding a pattern. The lesson was to keep listening until the common thread showed up, and then to stay honest when our first solution didn't fit. Problem-solution fit took more than one try. It also stretched me on the iOS side: building a camera and a PencilKit scrapbook that feel personal and playful took as much care as the research did.

@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
+/* Design tokens. Components use the semantic names only, so light/dark flips here. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light dark;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: oklch(0.985 0.005 85);
+  --surface: oklch(1 0 0);
+  --ink: oklch(0.22 0.015 265);
+  --muted: oklch(0.47 0.015 265);
+  --line: oklch(0.9 0.008 85);
+  --accent: oklch(0.5 0.19 268);
+  --accent-soft: oklch(0.94 0.035 268);
+
+  /* Project accents: decorative backgrounds only, never text. */
+  --sage: oklch(0.86 0.05 135);
+  --heat: oklch(0.76 0.15 52);
+  --breath: oklch(0.76 0.09 200);
+  --film: oklch(0.82 0.11 95);
+
+  --reveal-y: 12px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: oklch(0.17 0.01 265);
+    --surface: oklch(0.21 0.012 265);
+    --ink: oklch(0.95 0.005 85);
+    --muted: oklch(0.74 0.012 265);
+    --line: oklch(0.31 0.012 265);
+    --accent: oklch(0.77 0.13 268);
+    --accent-soft: oklch(0.28 0.06 268);
+
+    --sage: oklch(0.48 0.04 135);
+    --heat: oklch(0.52 0.12 52);
+    --breath: oklch(0.5 0.07 200);
+    --film: oklch(0.55 0.08 95);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (width >= 48rem) {
+  :root {
+    --reveal-y: 24px;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sage: var(--sage);
+  --color-heat: var(--heat);
+  --color-breath: var(--breath);
+  --color-film: var(--film);
+
+  --font-sans: var(--font-plus-jakarta-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+
+  /* Fluid type: max stays under 2.5x min so 200% zoom still works (WCAG 1.4.4). */
+  --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-title--line-height: 1.1;
+  --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lede--line-height: 1.55;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+}
+
+/* Hero entrance runs in CSS so it starts before hydration and doesn't hold back LCP. */
+@layer components {
+  .hero-reveal > * {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: hero-rise 500ms var(--ease-out-soft) both;
+      animation-delay: calc(var(--i, 0) * 80ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      animation: hero-fade 200ms ease-out both;
+    }
+  }
+
+  /* Mobile menu: native popover that slides in from the right. */
+  .site-menu:popover-open {
+    @media (prefers-reduced-motion: no-preference) {
+      @starting-style {
+        opacity: 0;
+        translate: 1.5rem 0;
+      }
+    }
+  }
+
+  .site-menu {
+    transition:
+      opacity 200ms ease-out,
+      translate 250ms var(--ease-out-soft),
+      display 250ms,
+      overlay 250ms;
+    transition-behavior: allow-discrete;
+  }
+
+  .site-menu:not(:popover-open) {
+    opacity: 0;
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 1.5rem 0;
+    }
+  }
+
+  .site-menu::backdrop {
+    background: oklch(0 0 0 / 0.3);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-y);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Card cover -> case study cover morph (React <ViewTransition share="morph">). */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+@media (width < 48rem) {
+  ::view-transition-group(.morph) {
+    animation-duration: 300ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 150ms;
+  }
+  ::view-transition-group(.morph) {
+    animation-name: none;
+  }
 }
