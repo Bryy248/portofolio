@@ -5,8 +5,8 @@ export const site = {
   name: "Brian Chang",
   headline: "iOS engineer with a product mindset, from user research to App Store.",
   description:
-    "Brian Chang is an iOS engineer who thinks like a product person: user research, product ownership, and shipped apps for iOS, watchOS, and macOS.",
-  bio: "Final-year Computer Science student at BINUS University. I lead small teams from user research to shipped iOS, watchOS, and macOS apps, switching between Product Owner, Tech Lead, and ML Engineer as the product needs.",
+    "Brian Chang is an iOS engineer who thinks like a product person: user research, product ownership, and shipped apps for iOS, iPadOS, watchOS, and macOS.",
+  bio: "Final-year Computer Science student at BINUS University. I lead small teams from user research to shipped iOS, iPadOS, watchOS, and macOS apps, switching between Product Owner, Tech Lead, and ML Engineer as the product needs.",
   email: "brian.chang@binus.ac.id",
   cv: "/docs/brian-chang-cv.pdf",
   links: {
