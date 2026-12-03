@@ -12,7 +12,6 @@ export const SiteFooter = async () => (
       <p>
         © {await getCopyrightYear()} {site.name}
       </p>
-      <p>Built with Next.js and TypeScript.</p>
     </div>
   </footer>
 );

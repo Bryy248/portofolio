@@ -1,20 +1,20 @@
 ## TL;DR
 
 <TLDR>
-Runners collapsing from heatstroke keeps happening at city races. As Tech Lead, I built Heace: an Apple Watch app that scores each runner's heatstroke risk in real time, using the watch's own sensors plus the IoT sensors already on the route, and an iOS app that shows organizers where help is needed.
+Runners keep collapsing from heatstroke at city races. As Tech Lead, I led the team that built Heace. An Apple Watch app scores each runner's heatstroke risk in real time from the watch's sensors and the IoT sensors already on the route. An iOS app shows organizers where help is needed.
 </TLDR>
 
 ## Problem
 
-Heatstroke can turn a runner's condition critical within minutes. At the 2026 BTN Jakarta International Marathon (JAKIM), many runners were hit by heatstroke, and it isn't a new story: running in a hot, humid city makes it a recurring risk at urban races.
+Heatstroke can make a runner critical within minutes. At the 2026 BTN Jakarta International Marathon, JAKIM, many runners went down with it. That isn't new. Racing through a hot, humid city makes heatstroke a risk at every urban race.
 
-That led to one question: what if runners got an early warning before things turned critical, and organizers knew exactly where to send help?
+So we asked what would change if runners got a warning before things turned critical, and organizers knew where to send help.
 
 ## Research
 
-It started with the news coverage from JAKIM 2026, then went to the people who run these races. I interviewed an event organizer about how heat is handled on race day.
+We started with the news coverage of JAKIM 2026, then went to the people who run these races. I interviewed an event organizer about how they deal with heat on race day.
 
-- **Heat and air quality can't be avoided.** Organizers can schedule and prepare around them, but on the day, runners are exposed regardless.
+- **Heat and air quality can't be avoided.** Organizers can schedule and prepare around them, but on the day runners are out in it anyway.
 - **"Listen to your body" isn't enough.** Many events already remind runners of this, yet plenty still push through on ego to reach the finish line, especially *virgin* runners attempting a category for the first time.
 - **Existing solutions add hardware.** Current monitoring systems build dedicated IoT devices for heart rate and other vitals and attach them to every runner.
 
@@ -55,11 +55,11 @@ It started with the news coverage from JAKIM 2026, then went to the people who r
 - **Estimated core temperature** from the watch's wrist temperature and the air temperature.
 - **Heat index** from the temperature and humidity measured by the route's IoT sensors.
 
-Each signal gets a score, and the total maps to four levels: **Safe**, **Moderate**, **High**, and **Danger**. The scoring scale is adapted from [HeatGuard](https://doi.org/10.3390/s26082556) (Silawarawet et al., *Sensors*, 2026), a wearable heatstroke warning system, with our own thresholds for the four levels.
+Each signal gets a score, and the total maps to four levels: Safe, Moderate, High, and Danger. The scoring scale is adapted from [HeatGuard](https://doi.org/10.3390/s26082556) (Silawarawet et al., *Sensors*, 2026), a wearable heatstroke warning system, with our own thresholds for the four levels.
 
 When the risk climbs, the watch tells the runner to slow down. At Danger it asks if they're okay, and one tap sends a help request with their live location, which switches GPS from once a minute to near real-time.
 
-**For organizers,** the iOS app shows the race route and each runner on a map, colored by risk level. Risk readings and help requests are stored in Supabase so both apps work from the same data.
+**For organizers,** the iOS app shows the race route and each runner on a map, colored by risk level. Both apps read and write risk readings and help requests in Supabase, so they work from the same data.
 
 <ImageGallery
   label="Heace Apple Watch screenshots"
@@ -100,9 +100,9 @@ When the risk climbs, the watch tells the runner to slow down. At Danger it asks
 
 ## Results
 
-- As Tech Lead of the three-person engineering team, I split the work and delegated it well, and we delivered every planned task, from the Apple Watch app to the iOS app.
+- I led a three-person engineering team. I split the work across the watch app and the iOS app, and we delivered every planned task.
 - A working end-to-end flow: wrist and route sensor data in, a live risk level on the watch, and help requests out to organizers.
 
 ## Reflection
 
-Heace taught me what a tech lead is really for. My job wasn't to write every line, but to break a two-device product into pieces the team could build in parallel, make sure those pieces fit together, and keep the whole thing moving until both apps were done. On the product side, the interview changed how I saw the problem. The danger isn't only the heat. It's that people who are determined to finish won't stop on their own. That's why Heace doesn't rely on runners judging themselves, and why it brings organizers into the loop.
+Heace taught me what a tech lead is for. My job was not writing every line. It was cutting a two-device product into pieces the team could build in parallel, checking that the pieces fit, and keeping things moving until both apps were done. The interview changed how I saw the problem. Heat is only half of the danger. The other half is that runners who are set on finishing won't stop on their own. That is why Heace doesn't wait for runners to judge themselves, and why organizers get the alert too.

@@ -6,13 +6,13 @@ Crochet beginners kept losing count and guessing the next stitch. As Project Man
 
 ## Problem
 
-Learning to crochet is surprisingly disorienting. Two small things trip beginners up constantly: losing track of how many stitches they've made, and not knowing which hole to stitch into next. Most end up guessing, and guessing wrong chips away at their confidence fast.
+Crochet is hard to learn on your own. Beginners trip over two small things. They lose track of how many stitches they've made, and they don't know which hole the next stitch goes into. So they guess, and every wrong guess makes them trust their own hands a little less.
 
 ## Research
 
-Rather than assume what beginners needed, I started from the people who crochet. I interviewed **12 people**, from complete beginners to experienced practitioners, so I could see where the struggle starts and how it fades with experience.
+I didn't want to guess what beginners needed, so I started with people who crochet. I interviewed 12 of them, some on their first project and some with years of practice, to see where the struggle starts and when it goes away.
 
-Interviews only tell you what people remember, so I also **watched them crochet**: beginners and practitioners side by side, to see where their hands paused and where they started guessing. Finally, I **picked up a hook myself**. Getting lost in my own rows made the pain points much easier to understand than any transcript.
+Interviews only tell you what people remember. So I also watched beginners and practitioners crochet side by side, and noted where their hands paused and where the guessing started. Then I picked up a hook myself. Losing count in my own rows taught me more than any transcript.
 
 From these sessions we built user personas and mapped the pain points beginners hit in their first projects.
 
@@ -32,16 +32,16 @@ From these sessions we built user personas and mapped the pain points beginners 
   ]}
   choice="Photo-based stitch counting and next-hole guidance"
 >
-  Concept testing showed that people crochet in their spare moments: lying in bed, or on the way somewhere. Nobody sets up a tripod in those moments, so the first concept didn't make crocheting any easier in real life. Polishing it would have meant perfecting the wrong answer. We went back to the two core problems, losing count and finding the next hole, and designed a solution that only needs a photo of the piece, then tested again until it really helped.
+  Concept testing showed that people crochet in spare moments, lying in bed or on the way somewhere. Nobody sets up a tripod for that. Polishing the concept would have meant perfecting the wrong answer, so we went back to the two problems, losing count and finding the next hole. The new design only needs a photo of the piece, and we tested it again before building it.
 </Decision>
 
 ## Solution
 
-Croqet turns a crochet project into a structured set of rows, then helps with the two moments beginners get stuck. I also built part of the SwiftUI front-end.
+Croqet splits a crochet project into rows and helps at the two moments beginners get stuck. I also built part of the SwiftUI front-end.
 
-- **Projects and rows:** set the project length in chains, add rows with their stitch type, and work through them in order. Each row shows its progress against the target.
-- **Stitch Counter:** marks each stitch on a photo of the piece and checks the count against the row's target.
-- **Next Hole Finder:** points to exactly where the next stitch goes.
+- **Projects and rows.** Set the project length in chains, add rows with their stitch type, and work through them in order. Each row shows its progress against the target.
+- **Stitch Counter.** Marks each stitch on a photo of the piece and checks the count against the row's target.
+- **Next Hole Finder.** Points to where the next stitch goes.
 
 <ImageGallery
   label="Croqet screenshots"
@@ -66,10 +66,10 @@ Croqet turns a crochet project into a structured set of rows, then helps with th
 
 ## Results
 
-- The tripod concept was dropped after concept testing showed it didn't fit how people actually crochet.
+- Concept testing killed the tripod concept because it didn't fit how people crochet.
 - The second solution held up in testing and became a working SwiftUI app.
-- Built by a team of 6 in one month, and released to testers on TestFlight.
+- A team of 6 built it in one month and shipped it to testers on TestFlight.
 
 ## Reflection
 
-Croqet was my first product research project, and my first time leading one. The biggest lesson was that the real problem rarely sits where you first assume it is. You find it by talking to people, watching them work, and trying the thing yourself. Our first concept came from that research and still missed, which taught me that a solution is only right when it actually makes things easier for the user, not when it looks good on paper. Leading the team through that pivot showed me what a product lead is really for: keeping everyone close to the user, being honest when something isn't working, and steering toward the solution that genuinely helps.
+Croqet was my first product research project and my first time leading one. The real problem was not where I first assumed it was. I found it by talking to people, watching them work, and trying crochet myself. Even then, our first concept came out of that research and still missed. A solution is right when it makes the task easier for the user. Looking good on paper doesn't count. Leading the team through that pivot taught me the product lead's job. Keep everyone close to the user, and say it early when something isn't working.

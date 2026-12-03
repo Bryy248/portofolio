@@ -5,7 +5,7 @@ export const site = {
   name: "Brian Chang",
   headline: "iOS engineer with a product mindset, from user research to App Store.",
   description:
-    "Brian Chang is an iOS engineer who thinks like a product person: user research, product ownership, and shipped apps for iOS, iPadOS, watchOS, and macOS.",
+    "Brian Chang is an iOS engineer who thinks like a product person. He runs user research, owns the product, and ships apps for iOS, iPadOS, watchOS, and macOS.",
   bio: "Final-year Computer Science student at BINUS University. I lead small teams from user research to shipped iOS, iPadOS, watchOS, and macOS apps, switching between Product Owner, Tech Lead, and ML Engineer as the product needs.",
   email: "brian.chang@binus.ac.id",
   cv: "/docs/brian-chang-cv.pdf",
@@ -67,25 +67,25 @@ type ProcessStep = { step: string; title: string; body: string; example: string 
 
 export const processSteps: readonly ProcessStep[] = [
   {
-    step: "01",
+    step: "1",
     title: "Discover",
     body: "Talk to the people who have the problem before deciding what to build.",
     example: "Heace: from news of runners collapsing at JAKIM 2026 to an interview with a race organizer.",
   },
   {
-    step: "02",
+    step: "2",
     title: "Define",
     body: "Narrow the problem until one thing is worth solving first.",
-    example: "rèlic: from “it depends on the person” to one pattern: friendships fade when nothing tangible holds them.",
+    example: 'rèlic: from "it depends on the person" to one pattern. Friendships fade when nothing tangible holds them.',
   },
   {
-    step: "03",
+    step: "3",
     title: "Build",
     body: "Pick an architecture the team can ship and the product can grow on.",
     example: "Coughie: an adaptive noise gate and a cough filter in front of the dry/wet model, all on-device.",
   },
   {
-    step: "04",
+    step: "4",
     title: "Validate",
     body: "Put it in front of users again and let the feedback change the plan.",
     example: "Croqet: concept testing killed the tripod idea; the photo-based redesign held up.",

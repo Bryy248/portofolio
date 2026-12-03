@@ -40,7 +40,7 @@ export const projects: readonly Project[] = [
     slug: "croqet",
     title: "Croqet",
     summary:
-      "An iOS app that helps crochet beginners learn with confidence by validating stitch counts and guiding them to the next stitch.",
+      "An iOS app for crochet beginners that checks the stitch count from a photo and shows where the next stitch goes.",
     problem: "Crochet beginners lose count of stitches and don't know which hole comes next.",
     outcome: "A research-led prototype that checks stitch counts and points to the next hole.",
     roles: ["Project Manager", "Product Owner", "iOS Developer"],
@@ -61,7 +61,7 @@ export const projects: readonly Project[] = [
     slug: "heace",
     title: "Heace",
     summary:
-      "A watchOS + iOS app that gives runners and event organizers early heatstroke warnings during marathons.",
+      "A watchOS and iOS app that warns runners and race organizers about heatstroke risk during a marathon.",
     problem: "A marathon runner's condition can turn critical in minutes, before anyone notices.",
     outcome: "Two connected apps: live risk on the wrist from watch and route sensors, help requests for organizers.",
     roles: ["Tech Lead"],
@@ -81,7 +81,7 @@ export const projects: readonly Project[] = [
     slug: "coughie",
     title: "Coughie",
     summary:
-      "An iOS app that monitors respiratory health while you sleep by detecting and classifying coughs.",
+      "An iOS app that listens while you sleep, picks out coughs, and labels each one dry or wet.",
     problem: "Nobody can track their own coughs while asleep, yet that pattern matters to doctors.",
     outcome: "An on-device pipeline that filters out noise, detects coughs, and classifies them as dry or wet.",
     roles: ["ML Engineer", "iOS Developer"],

@@ -1,20 +1,20 @@
 ## TL;DR
 
 <TLDR>
-Doctors rely on what patients tell them, but nobody can describe coughs that happen while they're asleep. As ML Engineer and iOS Developer, I built Coughie: an iPhone app that listens overnight, filters out background noise, and classifies each cough as dry or wet, all on the device.
+Doctors rely on what patients tell them, and nobody can describe the coughs they have in their sleep. As ML Engineer and iOS Developer, I built Coughie, an iPhone app that listens overnight, ignores background noise, and labels each cough dry or wet. Everything runs on the phone.
 </TLDR>
 
 ## Problem
 
-A diagnosis doesn't come from the physical examination alone. Doctors also lean on *anamnesis*, the patient's own account of their symptoms. The trouble is that patients often struggle to describe what they've experienced, and coughing at night is the hardest case of all. The patient is asleep, so they can't say how often they coughed or what it sounded like.
+A diagnosis doesn't come from the physical exam alone. Doctors also lean on *anamnesis*, the patient's own account of their symptoms. Patients often struggle to describe what they went through, and night coughs are the worst case. The patient was asleep, so they can't say how often they coughed or what it sounded like.
 
 ## Research
 
 We interviewed several doctors to understand how they reach a diagnosis and where that process breaks down.
 
 - **Anamnesis matters as much as the examination.** What the patient reports shapes how the doctor reads everything else.
-- **Patients are unreliable narrators of their own symptoms**, not on purpose, but because they don't notice or don't remember.
-- **Night coughs are the blind spot.** They happen while the patient is asleep, so that part of the story simply never reaches the doctor.
+- **Patients misreport their own symptoms.** They don't do it on purpose. They just don't notice, or don't remember.
+- **Night coughs are the blind spot.** They happen while the patient is asleep, so that part of the story never reaches the doctor.
 
 ## Insight
 
@@ -32,7 +32,7 @@ We interviewed several doctors to understand how they reach a diagnosis and wher
   ]}
   choice="First filter for cough sounds, then classify only the coughs"
 >
-  A dry/wet classifier always answers dry or wet, even when the sound is someone talking, a door closing, or a snore. On a stream, that turns every noise into a fake cough. So we added a step in front: Apple's built-in sound classifier checks whether a sound is a cough and not speech, and only then does our own model decide whether it's dry or wet.
+  A dry/wet classifier always answers dry or wet, even when the sound is someone talking, a door closing, or a snore. On a stream, that turns every noise into a fake cough. So we put a filter in front. Apple's built-in sound classifier checks that a sound is a cough and not speech, and only then does our model decide dry or wet.
 </Decision>
 
 <Decision
@@ -41,18 +41,18 @@ We interviewed several doctors to understand how they reach a diagnosis and wher
   options={["A fixed loudness threshold", "A threshold that learns the room's background noise"]}
   choice="A threshold that learns the room's background noise"
 >
-  Coughie keeps learning the room's noise floor from the quiet moments in the stream, and only sounds clearly louder than that background reach the models. In a silent room the gate drops so soft coughs still count. In a noisy room it rises, so the models aren't called over and over for sounds that are just the room. That keeps detection focused on coughs and saves battery over a whole night.
+  Coughie keeps learning the room's noise floor from the quiet moments, and only sounds clearly louder than that reach the models. In a silent room the gate drops, so soft coughs still count. In a noisy room it rises, and the models stop firing on the fan or the AC. Fewer model calls also means less battery used over a full night.
 </Decision>
 
 ## Solution
 
 Coughie runs a three-stage pipeline on the iPhone, so bedroom audio never leaves the device:
 
-1. **Adaptive noise gate.** Audio is cut into short windows, and quiet ones are used to keep updating the room's background level. Only windows louder than that pass.
-2. **Cough filter.** Apple's SoundAnalysis classifier screens what's left, keeping coughs and dropping speech.
-3. **Dry or wet.** Our own CNN reads a log-mel spectrogram of the sound and labels the cough dry or wet. Windows close together are merged into one cough event, and a short clip is saved so it can be played back.
+1. **Adaptive noise gate.** Coughie cuts the audio into 0.6-second windows and uses the quiet ones to keep updating the room's background level. Only windows louder than that pass.
+2. **Cough filter.** Apple's SoundAnalysis classifier screens what's left. Coughs go through, speech doesn't.
+3. **Dry or wet.** Our CNN reads a log-mel spectrogram and labels the cough dry or wet. Windows less than a second apart become one cough event, and the app saves a short clip for playback.
 
-Around the pipeline, Live Activities and the Dynamic Island show that monitoring is running through the night. In the morning, the app shows a summary of the night and a timeline of when coughs peaked. Cough data is written to Apple Health and can be exported as a PDF report to bring to the doctor.
+While it listens, a Live Activity and the Dynamic Island show that monitoring is on. In the morning the app shows a summary of the night and a timeline of when the coughs peaked. Coughie writes the data to Apple Health and exports a PDF report the patient can take to the doctor.
 
 <ImageGallery
   label="Coughie screenshots"
@@ -83,4 +83,4 @@ Around the pipeline, Live Activities and the Dynamic Island show that monitoring
 
 ## Reflection
 
-Coughie taught me that a model is only as good as the system around it. On paper, a dry-versus-wet classifier was the whole product. In a real bedroom, most of the work was deciding what the model should never see: silence, talking, a fan, the room itself. Designing the gate and the cough filter mattered as much as training the classifier. Starting from the doctors also kept us honest about what we were building. The goal wasn't a clever model, but a reliable record of the nights patients can't describe themselves.
+Coughie taught me that a model is only as good as the system around it. On paper, a dry-versus-wet classifier was the whole product. In a real bedroom, most of the work was deciding what the model should never see: silence, talking, a fan, the room itself. Designing the gate and the cough filter mattered as much as training the classifier. Starting from the doctors kept us honest too. They didn't need a clever model. They needed a record of the nights patients can't describe.
