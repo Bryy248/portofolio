@@ -115,13 +115,13 @@ export const testimonials: readonly Testimonial[] = [
   {
     relationship: "Mentor",
     quote:
-      "Brian doesn't start with the solution. On Croqet he pushed for interviews and watching people crochet before any code, and when concept testing showed the first idea wasn't working, he changed direction without hesitating. Letting research make the call is a rare habit in a student developer.",
+      "Brian a person who light up a discussion with ideas and curiosity in mind. One of the Developer behind Relic, a social scrapbooking app. He also actively engage with user and held a fun event to introduce Relic and showing how memory can be collaboratively crafted together.",
     name: "Haryanto Salim",
-    role: null,
+    role: "rèlic",
     avatar: null,
     link: null,
-    approved: false,
-    hint: "A mentor who saw your product process: how you run research and turn it into decisions.",
+    approved: true,
+    hint: "Mentor during rèlic development.",
   },
   {
     relationship: "Teammate",
