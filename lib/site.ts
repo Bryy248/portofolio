@@ -1,5 +1,4 @@
-// TODO(brian): replace with the custom domain once it's connected.
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://brianchang.dev";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://brianchang.site";
 
 export const site = {
   name: "Brian Chang",
@@ -7,7 +6,7 @@ export const site = {
   description:
     "Brian Chang is an iOS engineer who thinks like a product person. He runs user research, owns the product, and ships apps for iOS, iPadOS, watchOS, and macOS.",
   bio: "Final-year Computer Science student at BINUS University. I lead small teams from user research to shipped iOS, iPadOS, watchOS, and macOS apps, switching between Product Owner, Tech Lead, and ML Engineer as the product needs.",
-  email: "brian.chang@binus.ac.id",
+  email: "brianchang2011@gmail.com",
   cv: "/docs/brian-chang-cv.pdf",
   links: {
     linkedin: "https://www.linkedin.com/in/brian-chang-bryy248/",
