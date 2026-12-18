@@ -89,7 +89,7 @@ export const processSteps: readonly ProcessStep[] = [
     step: "3",
     title: "Build",
     body: "Pick an architecture the team can ship and the product can grow on.",
-    example: "Coughie: an adaptive noise gate and a cough filter in front of the dry/wet model, all on-device.",
+    example: "rèlic: page ids in every live edit, so a friend's sticker lands on the same page on every phone.",
   },
   {
     step: "4",

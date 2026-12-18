@@ -20,7 +20,8 @@ type TrackedLinkProps = ComponentProps<"a"> & {
   label?: string;
 };
 
-const isExternal = (href: string) => /^(https?:|mailto:)/.test(href) || href.endsWith(".pdf");
+// PDFs and videos are files, not routes, so they skip client-side navigation.
+const isExternal = (href: string) => /^(https?:|mailto:)/.test(href) || /\.(pdf|mp4)$/.test(href);
 
 export const TrackedLink = ({ event, label, href, onClick, ...props }: TrackedLinkProps) => {
   const handleClick: TrackedLinkProps["onClick"] = (clickEvent) => {

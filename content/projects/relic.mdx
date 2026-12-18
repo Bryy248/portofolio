@@ -88,9 +88,9 @@ rèlic gives a friend group one camera roll for a hangout, then turns the photos
 
 - **Shared roll.** Create a roll, pick 24, 36, 48, or 72 shots, and invite friends with a code or link.
 - **Disposable-style camera.** Nobody sees the photos until the roll is used up.
-- **Collaborative scrapbook.** After the reveal, the group decorates pages together in real time with polaroid frames, washi tape stickers, captions, and Apple Pencil handwriting.
+- **Collaborative scrapbook.** After the reveal, the group decorates pages together in real time, on iPhone or iPad, with polaroid frames, washi tape stickers, captions, and Apple Pencil handwriting.
 
-Besides the research, I worked on the tech side, mainly the camera and the PencilKit scrapbook editor.
+Besides the research, I worked on the scrapbook: its live sync between phones and its PencilKit tools. I also worked on the camera with the team, and on accessibility.
 
 <ImageGallery
   label="rèlic screenshots"
@@ -108,23 +108,40 @@ Besides the research, I worked on the tech side, mainly the camera and the Penci
   ]}
 />
 
-<Todo>Record a 30 to 60 second demo video, then set demoVideo in lib/projects.ts and embed it here.</Todo>
+<Video
+  src="/videos/relic-demo.mp4"
+  poster="/videos/relic-demo.jpg"
+  caption="The rèlic launch video: friends shoot one roll at a hangout, then edit one scrapbook together."
+/>
 
 ## Architecture
 
-<Todo>Explain the shared roll data model in CloudKit, how scrapbook edits sync in real time, what happens when two people draw at once, and how PKDrawing is stored. Add a data-flow diagram with the Flow component.</Todo>
+<Flow
+  label="rèlic, from the shutter to a shared scrapbook"
+  steps={[
+    { title: "Camera", detail: "AVFoundation capture with a Metal preview and Core Image film filters." },
+    { title: "Shared roll", detail: "A CloudKit room shared with CKShare. Each shot claims a slot." },
+    { title: "Encrypted photos", detail: "Sealed with AES-GCM and uploaded to CloudKit when the roll ends." },
+    { title: "Live scrapbook", detail: "Edits travel over Supabase Realtime. CloudKit snapshots fill the gaps." },
+  ]}
+/>
 
-<Todo>Hardest technical problem: describe it and how it was solved, in 2 to 3 paragraphs.</Todo>
+A roll is a CloudKit zone owned by the host and shared with every friend through `CKShare`. Each shot claims a slot with a conditional save, so two people can't both take the last shot. A Supabase Realtime broadcast updates everyone's shot counter right away, and a 3-second CloudKit poll catches up if the socket drops. Photos stay on the phone during the roll. When it ends, each phone encrypts its shots with AES-GCM, using a key only roll members can read, and uploads them in one batch.
 
-The app supports Larger Text through Dynamic Type and respects Reduce Motion, so the camera and the scrapbook stay usable for people who change those settings.
+The hardest problem was the live scrapbook. Edits travel as Supabase broadcast events, which reach whoever is connected at that moment and are never replayed. In a playtest on 21 November 2026, a friend whose phone was locked came back to a scrapbook missing stickers, text, and drawings. The team added live snapshots: every phone uploads an encrypted copy of its edits to CloudKit 5 seconds after the last change. A phone that comes back merges them, the newest change wins for each element, and deletions carry over as tombstones.
+
+My part was page sync. Pages were matched by position, so a burst of new pages could put a friend's sticker on the wrong page on another phone. I gave every page an id that travels with each event, fixed the sort order so every phone agrees on it, made a phone repair itself when it sees an unknown page, and made Save Scrapbook merge everyone's latest snapshot before it locks the book. Drawings are stored as PencilKit data in a fixed 600 by 800 canvas, so strokes land in the same place on an iPhone and an iPad.
+
+Accessibility shipped with the app. It uses iOS text styles so Larger Text works, swaps motion for crossfades when Reduce Motion is on, and supports Voice Control across the app.
+
+The code is on [GitHub](https://github.com/the-big-5/scrap-it).
 
 ## Results
 
 - We dropped the first concept after testing it with 12 people. The redesign fit much better with the next 6.
-- Iterated from a mid-fi design to a working iOS app with a shared camera roll and a real-time collaborative PencilKit scrapbook.
-- Released on the App Store.
-
-<Todo>Add App Store Connect numbers: impressions, product page views, downloads, conversion rate, sessions, active devices, crash-free rate. Add how many people came to the launch event.</Todo>
+- Ran two testing events, with 13 people at the first and 17 at the second.
+- Went from a mid-fi design to an app for iPhone and iPad with a shared camera roll and a live collaborative scrapbook.
+- Released on the App Store, with about 120 downloads so far.
 
 <Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
 

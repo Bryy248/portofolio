@@ -1,7 +1,7 @@
 ## TL;DR
 
 <TLDR>
-Doctors rely on what patients tell them, and nobody can describe the coughs they have in their sleep. As ML Engineer and iOS Developer, I built Coughie, an iPhone app that listens overnight, ignores background noise, and labels each cough dry or wet. Everything runs on the phone.
+Doctors rely on what patients tell them, and nobody can describe the coughs they have in their sleep. Our team of 5 built Coughie, an iPhone app that listens overnight, ignores background noise, and labels each cough dry or wet. Everything runs on the phone. As ML Engineer and iOS Developer, I designed the adaptive noise gate and the pipeline spec around it, ran one of the model tracks, and built the app's overnight features: Live Activities, Apple Health sync, and the PDF report.
 </TLDR>
 
 ## Problem
@@ -44,13 +44,29 @@ We interviewed several doctors to understand how they reach a diagnosis and wher
   Coughie keeps learning the room's noise floor from the quiet moments, and only sounds clearly louder than that reach the models. In a silent room the gate drops, so soft coughs still count. In a noisy room it rises, and the models stop firing on the fan or the AC. Fewer model calls also means less battery used over a full night.
 </Decision>
 
+<Decision
+  title="Which dry/wet model to ship"
+  context="We didn't know which way of building the dry/wet classifier would hold up, so we split into two teams. One trained a Create ML sound classifier. I worked on the other track, a custom model in a notebook."
+  options={[
+    "My notebook model: YAMNet embeddings plus MFCC features into a small MLP",
+    "A Create ML sound classifier",
+    "A small custom CNN on log-mel spectrograms, converted to Core ML",
+  ]}
+  choice="A small custom CNN on log-mel spectrograms, converted to Core ML"
+>
+  My notebook model trained on 4,010 augmented clips, split into 2,807 for training, 601 for validation, and 602 for testing. It reached 76.4% accuracy on the test set, with an F1 of 0.78 for dry coughs and 0.75 for wet. The first version of the pipeline used the Create ML classifier. The final version switched to a small custom CNN, because Create ML left too much fixed that we wanted to tune, and a custom model let us shape the input and the network ourselves. I shared what my track had learned with that team, mainly how to optimize the dataset and pick the right parameters.
+
+  The switch had a cost. SoundAnalysis can run a Create ML sound classifier by itself, but not a custom CNN. The app now has to compute the log-mel spectrogram in Swift, and it has to match torchaudio exactly, or the model gives wrong answers without any error. The spec calls for comparing the Swift and Python output value by value before trusting the pipeline.
+
+</Decision>
+
 ## Solution
 
 Coughie runs a three-stage pipeline on the iPhone, so bedroom audio never leaves the device:
 
 1. **Adaptive noise gate.** Coughie cuts the audio into 0.6-second windows and uses the quiet ones to keep updating the room's background level. Only windows louder than that pass.
 2. **Cough filter.** Apple's SoundAnalysis classifier screens what's left. Coughs go through, speech doesn't.
-3. **Dry or wet.** Our CNN reads a log-mel spectrogram and labels the cough dry or wet. Windows less than a second apart become one cough event, and the app saves a short clip for playback.
+3. **Dry or wet.** A small CNN, trained in PyTorch and converted to Core ML, reads a log-mel spectrogram and labels the cough dry or wet. Windows less than a second apart become one cough event, and the app saves a short clip for playback.
 
 While it listens, a Live Activity and the Dynamic Island show that monitoring is on. In the morning the app shows a summary of the night and a timeline of when the coughs peaked. Coughie writes the data to Apple Health and exports a PDF report the patient can take to the doctor.
 
@@ -75,8 +91,6 @@ While it listens, a Live Activity and the Dynamic Island show that monitoring is
   ]}
 />
 
-<Todo>Record a 30 to 60 second demo video, then set demoVideo in lib/projects.ts and embed it here.</Todo>
-
 ## Architecture
 
 <Flow
@@ -85,14 +99,18 @@ While it listens, a Live Activity and the Dynamic Island show that monitoring is
     { title: "Microphone", detail: "22.05 kHz mono audio, cut into 0.6-second windows." },
     { title: "Noise gate", detail: "Passes only windows louder than the room's learned noise floor." },
     { title: "Cough filter", detail: "SoundAnalysis keeps coughs and drops speech." },
-    { title: "Dry or wet", detail: "Our Core ML CNN on a 64-bin log-mel spectrogram." },
+    { title: "Dry or wet", detail: "A Core ML CNN on a 64-bin log-mel spectrogram." },
     { title: "Night record", detail: "Cough events, clips, Apple Health, and the PDF report." },
   ]}
 />
 
-The hardest problem was the room itself. A whole night of audio is mostly silence, breathing, and background noise, and a fixed loudness threshold either missed quiet coughs or woke the models all night.
+The pipeline is a cascade. The cheapest check runs first and the most expensive model runs last, only when it's needed. Most of a night is quiet, so most windows never reach a model at all, and that is where the battery savings come from.
 
-The gate learns the room as it goes. It takes the 10th percentile of the last 300 quiet windows as the noise floor, smooths it, and sets the threshold at twice that floor, within fixed limits. For the first 120 windows, while there's no history yet, it uses a fixed threshold. Only windows that pass the gate reach SoundAnalysis, and only confirmed coughs reach the dry/wet model.
+The hardest problem was the gate, and I designed it. A whole night of audio is mostly silence, breathing, and background noise, and a fixed loudness threshold either missed quiet coughs or woke the models all night. The obvious fix was to set the threshold from the loudness of the coughs we detected. That feeds on itself. Coughs quieter than average get filtered out, so they never enter the sample, so the average climbs, so even more quiet coughs disappear.
+
+So the gate follows the room, not the coughs. It tracks the room's noise floor, the flat line under the spikes, using the 10th percentile of the last 300 quiet windows. A moving average smooths that floor so one loud moment can't swing it, and the gate sits at twice the floor, clamped between fixed limits. For the first 120 windows, while there's no history yet, it uses a fixed threshold. A silent room gets a low gate that still catches soft coughs. A noisy room gets a higher one, so a fan doesn't keep waking the models.
+
+It has an honest limit. Neither the gate nor the model knows whose cough it is. With two people in the room, a partner's cough can count as the patient's. Telling speakers apart would take another model, and it was out of scope.
 
 The code is on [GitHub](https://github.com/ziga-ispa/coughy).
 
@@ -102,10 +120,8 @@ The code is on [GitHub](https://github.com/ziga-ispa/coughy).
 - The detection step and adaptive gate keep the classifier from firing on background noise.
 - Cough records sync to Apple Health and export as a PDF report for the doctor.
 
-<Todo>Add model numbers: dry/wet accuracy or F1 on a held-out set, on-device inference time per window, and the model size.</Todo>
-
 <Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
 
 ## Reflection
 
-Coughie taught me that a model is only as good as the system around it. On paper, a dry-versus-wet classifier was the whole product. In a real bedroom, most of the work was deciding what the model should never see: silence, talking, a fan, the room itself. Designing the gate and the cough filter mattered as much as training the classifier. Starting from the doctors kept us honest too. They didn't need a clever model. They needed a record of the nights patients can't describe.
+Coughie taught me that a model is only as good as the system around it. On paper, a dry-versus-wet classifier was the whole product. In a real bedroom, most of the work was deciding what the model should never see: silence, talking, a fan, the room itself. The gate and the cough filter mattered as much as the classifier. Starting from the doctors kept us honest too. They didn't need a clever model. They needed a record of the nights patients can't describe.

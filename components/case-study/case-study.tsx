@@ -205,3 +205,35 @@ export const Flow = ({ label, steps }: { label: string; steps: readonly FlowStep
     <figcaption className="mt-3 text-sm text-muted">{label}</figcaption>
   </figure>
 );
+
+type VideoProps = { src: string; poster: string; caption: string; portrait?: boolean };
+
+/** A demo clip that only downloads when played. Portrait screen recordings stay phone-width. */
+export const Video = ({ src, poster, caption, portrait = false }: VideoProps) => (
+  <figure className={cn("not-prose my-8", portrait && "mx-auto max-w-xs")}>
+    <video
+      src={src}
+      poster={poster}
+      controls
+      playsInline
+      preload="none"
+      className={cn("w-full rounded-2xl bg-ink/5", portrait ? "aspect-576/1248" : "aspect-video")}
+    />
+    <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
+  </figure>
+);
+
+/** YouTube embed on the privacy-enhanced domain; the player loads only when scrolled near. */
+export const YouTube = ({ id, title, caption }: { id: string; title: string; caption: string }) => (
+  <figure className="not-prose my-8">
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      title={title}
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      referrerPolicy="strict-origin-when-cross-origin"
+      className="aspect-video w-full rounded-2xl bg-ink/5"
+    />
+    <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
+  </figure>
+);
