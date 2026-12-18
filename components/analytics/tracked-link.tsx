@@ -10,6 +10,7 @@ export type TrackedEvent =
   | "linkedin"
   | "github"
   | "app_store"
+  | "demo_video"
   | "open_case_study"
   | "certificate";
 

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
-import { site } from "@/lib/site";
+import { proofPoints, site } from "@/lib/site";
 import { SocialLinks } from "./social-links";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -27,7 +27,19 @@ export const Hero = () => (
           Read the case studies
         </ButtonLink>
       </div>
-      <SocialLinks style={order(4)} className="mt-6 -ml-3" />
+      <ul
+        style={order(4)}
+        aria-label="At a glance"
+        className="mt-8 flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs tracking-wide text-muted"
+      >
+        {/* The dot trails each item, so a wrapped line never starts with one. */}
+        {proofPoints.map((point) => (
+          <li key={point} className="after:ml-3 after:content-['·'] last:after:content-none">
+            {point}
+          </li>
+        ))}
+      </ul>
+      <SocialLinks style={order(5)} className="mt-6 -ml-3" />
     </div>
   </section>
 );

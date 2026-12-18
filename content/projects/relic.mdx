@@ -42,6 +42,8 @@ Every story was different. After many rounds of synthesis, a few patterns kept c
 
 ## Decisions & trade-offs
 
+<Todo>Competitive landscape: compare rèlic with similar apps, such as shared-camera apps with limited rolls and a delayed reveal, and say what sets rèlic apart. Only use facts you can link to.</Todo>
+
 <Decision
   title="Dropping our first concept"
   context="Our first solution was built around attachment styles, alongside Locket-style photo sharing and a mood log so friends could notice when someone needed them and reach out."
@@ -87,7 +89,6 @@ rèlic gives a friend group one camera roll for a hangout, then turns the photos
 - **Shared roll.** Create a roll, pick 24, 36, 48, or 72 shots, and invite friends with a code or link.
 - **Disposable-style camera.** Nobody sees the photos until the roll is used up.
 - **Collaborative scrapbook.** After the reveal, the group decorates pages together in real time with polaroid frames, washi tape stickers, captions, and Apple Pencil handwriting.
-- **Accessibility.** The app supports Larger Text and Reduce Motion.
 
 Besides the research, I worked on the tech side, mainly the camera and the PencilKit scrapbook editor.
 
@@ -107,11 +108,26 @@ Besides the research, I worked on the tech side, mainly the camera and the Penci
   ]}
 />
 
+<Todo>Record a 30 to 60 second demo video, then set demoVideo in lib/projects.ts and embed it here.</Todo>
+
+## Architecture
+
+<Todo>Explain the shared roll data model in CloudKit, how scrapbook edits sync in real time, what happens when two people draw at once, and how PKDrawing is stored. Add a data-flow diagram with the Flow component.</Todo>
+
+<Todo>Hardest technical problem: describe it and how it was solved, in 2 to 3 paragraphs.</Todo>
+
+The app supports Larger Text through Dynamic Type and respects Reduce Motion, so the camera and the scrapbook stay usable for people who change those settings.
+
 ## Results
 
 - We dropped the first concept after testing it with 12 people. The redesign fit much better with the next 6.
 - Iterated from a mid-fi design to a working iOS app with a shared camera roll and a real-time collaborative PencilKit scrapbook.
 - Released on the App Store.
+
+<Todo>Add App Store Connect numbers: impressions, product page views, downloads, conversion rate, sessions, active devices, crash-free rate. Add how many people came to the launch event.</Todo>
+
+<Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
+
 
 ## Reflection
 

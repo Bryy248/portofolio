@@ -75,11 +75,36 @@ While it listens, a Live Activity and the Dynamic Island show that monitoring is
   ]}
 />
 
+<Todo>Record a 30 to 60 second demo video, then set demoVideo in lib/projects.ts and embed it here.</Todo>
+
+## Architecture
+
+<Flow
+  label="Coughie pipeline, all on the iPhone"
+  steps={[
+    { title: "Microphone", detail: "22.05 kHz mono audio, cut into 0.6-second windows." },
+    { title: "Noise gate", detail: "Passes only windows louder than the room's learned noise floor." },
+    { title: "Cough filter", detail: "SoundAnalysis keeps coughs and drops speech." },
+    { title: "Dry or wet", detail: "Our Core ML CNN on a 64-bin log-mel spectrogram." },
+    { title: "Night record", detail: "Cough events, clips, Apple Health, and the PDF report." },
+  ]}
+/>
+
+The hardest problem was the room itself. A whole night of audio is mostly silence, breathing, and background noise, and a fixed loudness threshold either missed quiet coughs or woke the models all night.
+
+The gate learns the room as it goes. It takes the 10th percentile of the last 300 quiet windows as the noise floor, smooths it, and sets the threshold at twice that floor, within fixed limits. For the first 120 windows, while there's no history yet, it uses a fixed threshold. Only windows that pass the gate reach SoundAnalysis, and only confirmed coughs reach the dry/wet model.
+
+The code is on [GitHub](https://github.com/ziga-ispa/coughy).
+
 ## Results
 
 - A working on-device pipeline that goes from a live microphone stream to dry and wet cough events.
 - The detection step and adaptive gate keep the classifier from firing on background noise.
 - Cough records sync to Apple Health and export as a PDF report for the doctor.
+
+<Todo>Add model numbers: dry/wet accuracy or F1 on a held-out set, on-device inference time per window, and the model size.</Todo>
+
+<Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
 
 ## Reflection
 

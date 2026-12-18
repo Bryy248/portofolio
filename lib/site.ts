@@ -14,6 +14,14 @@ export const site = {
   },
 } as const;
 
+// Each item must be checkable elsewhere on the site or in the CV.
+export const proofPoints = [
+  "1 app live on the App Store",
+  "4 Apple platforms",
+  "35 users in research and testing",
+  "Product Owner, Tech Lead, ML Engineer",
+] as const;
+
 export const homeSections = [
   { id: "intro", label: "Intro" },
   { id: "process", label: "How I work" },

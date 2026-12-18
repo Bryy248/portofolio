@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import type { ReactNode } from "react";
 import { Children, isValidElement } from "react";
-import { Decision, Figure, ImageGallery, Todo, slugify } from "@/components/case-study/case-study";
+import { Decision, Figure, Flow, ImageGallery, Todo, slugify } from "@/components/case-study/case-study";
 
 const textOf = (node: ReactNode): string =>
   Children.toArray(node)
@@ -42,6 +42,7 @@ const components: MDXComponents = {
   code: ({ children }) => <code className="rounded bg-ink/6 px-1.5 py-0.5 font-mono text-[0.9em]">{children}</code>,
   Decision,
   Figure,
+  Flow,
   ImageGallery,
   Todo,
 };

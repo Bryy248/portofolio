@@ -4,7 +4,7 @@ import { Tag } from "@/components/ui/tag";
 import { cn } from "@/lib/cn";
 import type { Project } from "@/lib/projects";
 
-/** The eight template sections, in reading order. MDX `##` headings must match these titles. */
+/** The nine template sections, in reading order. MDX `##` headings must match these titles. */
 export const caseStudySections = [
   "TL;DR",
   "Problem",
@@ -12,6 +12,7 @@ export const caseStudySections = [
   "Insight",
   "Decisions & trade-offs",
   "Solution",
+  "Architecture",
   "Results",
   "Reflection",
 ] as const;
@@ -53,6 +54,19 @@ export const TLDR = ({ project, children }: { project: Project; children: ReactN
           </div>
         ))}
       </dl>
+      {project.owned.length > 0 && (
+        <div className="mt-6 border-t border-line pt-6">
+          <p className="font-mono text-xs tracking-wider text-muted uppercase">What I owned</p>
+          <ul className="mt-3 grid gap-2 text-sm">
+            {project.owned.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools">
         {project.stack.map((tool) => (
           <li key={tool}>
@@ -164,5 +178,30 @@ export const Figure = ({ src, alt, caption, width = 1600, height = 900 }: Figure
       </div>
     )}
     <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
+  </figure>
+);
+
+type FlowStep = { title: string; detail: string };
+
+/** Architecture as a left-to-right data flow; stacks vertically on narrow screens. */
+export const Flow = ({ label, steps }: { label: string; steps: readonly FlowStep[] }) => (
+  <figure className="not-prose my-8">
+    <ol aria-label={label} className="flex flex-col items-stretch gap-2 md:flex-row">
+      {steps.map((step, index) => (
+        <li key={step.title} className="flex flex-col items-center gap-2 md:flex-1 md:flex-row md:items-stretch">
+          {index > 0 && (
+            <span aria-hidden="true" className="text-muted md:self-center">
+              <span className="md:hidden">↓</span>
+              <span className="max-md:hidden">→</span>
+            </span>
+          )}
+          <div className="w-full rounded-xl border border-line bg-surface p-3 text-center">
+            <p className="text-sm font-semibold">{step.title}</p>
+            <p className="mt-1 text-xs text-muted">{step.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <figcaption className="mt-3 text-sm text-muted">{label}</figcaption>
   </figure>
 );

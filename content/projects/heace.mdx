@@ -98,10 +98,34 @@ When the risk climbs, the watch tells the runner to slow down. At Danger it asks
   ]}
 />
 
+<Todo>Record a 30 to 60 second demo video, then set demoVideo in lib/projects.ts and embed it here.</Todo>
+
+## Architecture
+
+<Flow
+  label="Heace data flow, from sensors to the organizer's map"
+  steps={[
+    { title: "Sensors", detail: "Watch: heart rate and wrist temperature. Route: temperature and humidity on ThingSpeak." },
+    { title: "Watch app", detail: "Scores the risk, alerts the runner, sends help requests with live location." },
+    { title: "Supabase", detail: "Stores risk readings and help requests for both apps." },
+    { title: "Organizer app", detail: "Shows the route and each runner on a map, colored by risk." },
+  ]}
+/>
+
+The watch app runs the scoring itself, so a runner gets a warning even before anything reaches the server. The route sensors report through ThingSpeak, and the watch reads a 5-minute rolling average of temperature and humidity to compute the heat index.
+
+<Todo>Hardest technical problem: describe it and how it was solved, in 2 to 3 paragraphs.</Todo>
+
+The code is on [GitHub](https://github.com/Bryy248/HeatStroke).
+
 ## Results
 
 - I led a three-person engineering team. I split the work across the watch app and the iOS app, and we delivered every planned task.
 - A working end-to-end flow: wrist and route sensor data in, a live risk level on the watch, and help requests out to organizers.
+
+<Todo>Add any test results: a simulation, a dry run, or an organizer review. Useful numbers: Apple Watch battery use per hour of a run session, and the time from a help tap to the alert reaching the organizer.</Todo>
+
+<Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
 
 ## Reflection
 

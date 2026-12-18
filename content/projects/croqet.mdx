@@ -64,11 +64,33 @@ Croqet splits a crochet project into rows and helps at the two moments beginners
   ]}
 />
 
+<Todo>Record a 30 to 60 second demo video, then set demoVideo in lib/projects.ts and embed it here.</Todo>
+
+## Architecture
+
+<Flow
+  label="Croqet stitch check, from photo to saved progress"
+  steps={[
+    { title: "Photo", detail: "The user photographs the piece they're working on." },
+    { title: "Roboflow", detail: "A hosted detection model finds the stitches in the photo." },
+    { title: "Check", detail: "The app compares the count with the row's target." },
+    { title: "SwiftData", detail: "Projects, rows, and progress are saved on the device." },
+  ]}
+/>
+
+<Todo>Hardest technical problem: describe it and how it was solved, in 2 to 3 paragraphs. Include how Next Hole Finder decides where the next stitch goes.</Todo>
+
+The code is on [GitHub](https://github.com/Bryy248/Croquette).
+
 ## Results
 
 - Concept testing killed the tripod concept because it didn't fit how people crochet.
 - The second solution held up in testing and became a working SwiftUI app.
 - A team of 6 built it in one month and shipped it to testers on TestFlight.
+
+<Todo>Add usability numbers: how many testers used the TestFlight build, the task success rate, and a SUS score if you ran one. Add the TestFlight link if it's still active.</Todo>
+
+<Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
 
 ## Reflection
 

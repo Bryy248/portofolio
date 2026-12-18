@@ -7,8 +7,8 @@ export const Projects = () => (
   <Section
     id="projects"
     eyebrow="Selected work"
-    title="Four projects, four angles."
-    intro="Croqet shows the product side, Heace the tech lead side, Coughie the ML side, rèlic product research and iOS craft. Each one opens a full case study: problem, research, decisions, and results."
+    title="Four projects, product and code in each."
+    intro="Every project had a product problem and an engineering problem, and I worked on both. rèlic comes first because it's live on the App Store. Each card opens a full case study with the research, the decisions, the architecture, and the results."
   >
     <Stagger className="grid gap-6 md:grid-cols-2">
       {projects.map((project) => (

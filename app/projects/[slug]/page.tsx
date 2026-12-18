@@ -7,6 +7,7 @@ import { TrackedLink, type TrackedEvent } from "@/components/analytics/tracked-l
 import { TLDR, Todo, caseStudySections, slugify } from "@/components/case-study/case-study";
 import { ReadingProgress } from "@/components/motion/reading-progress";
 import { ProjectVisual } from "@/components/ui/project-visual";
+import { StatusBadge } from "@/components/ui/status-badge";
 import {
   getNextProject,
   getProject,
@@ -56,7 +57,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
           </p>
           <h1 className="mt-3 text-display font-semibold tracking-tight">{project.title}</h1>
           <p className="mt-4 text-lede text-muted">{project.summary}</p>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <StatusBadge status={project.status} />
             <ProjectLinkOut project={project} />
           </div>
         </header>
