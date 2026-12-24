@@ -81,6 +81,38 @@ export const projects: readonly Project[] = [
     device: "iphone",
   },
   {
+    slug: "croqet",
+    title: "Croqet",
+    summary:
+      "An iOS app for crochet beginners that checks the stitch count from a photo and shows where the next stitch goes.",
+    problem: "Crochet beginners can't tell if their piece is right, and lose the next hole once rows stack up.",
+    highlights: {
+      product: "Killed the tripod concept after testing, but kept its job: a photo check that tells beginners if the row is right.",
+      engineering: "Photos go to a Roboflow detection model; projects and rows live on-device in SwiftData.",
+    },
+    roles: ["Project Manager", "Product Owner", "iOS Developer"],
+    angle: "Product",
+    platforms: ["iOS"],
+    stack: ["SwiftUI", "SwiftData", "AVFoundation", "Roboflow"],
+    team: "6 people",
+    duration: "1 month",
+    owned: [
+      "12 user interviews, observation sessions, and the personas built from them.",
+      "The concept tests that killed the tripod idea, and the pivot to photo-based counting.",
+      "Coordinating the 6-person team from concept to a TestFlight build.",
+      "Part of the SwiftUI front-end.",
+    ],
+    status: "testflight",
+    // TODO(brian): the repo is named "Croquette"; consider renaming it to match the product.
+    link: { kind: "github", url: "https://github.com/Bryy248/Croquette" },
+    demoVideo: "/videos/croqet-demo.mp4",
+    cover: null,
+    screen: "/images/projects/croqet/stitch-counter.png",
+    watchScreen: null,
+    accent: "sage",
+    device: "iphone",
+  },
+  {
     slug: "heace",
     title: "Heace",
     summary:
@@ -140,38 +172,6 @@ export const projects: readonly Project[] = [
     screen: "/images/projects/coughie/active.png",
     watchScreen: null,
     accent: "breath",
-    device: "iphone",
-  },
-  {
-    slug: "croqet",
-    title: "Croqet",
-    summary:
-      "An iOS app for crochet beginners that checks the stitch count from a photo and shows where the next stitch goes.",
-    problem: "Crochet beginners can't tell if their piece is right, and lose the next hole once rows stack up.",
-    highlights: {
-      product: "Killed the tripod concept after testing, but kept its job: a photo check that tells beginners if the row is right.",
-      engineering: "Photos go to a Roboflow detection model; projects and rows live on-device in SwiftData.",
-    },
-    roles: ["Project Manager", "Product Owner", "iOS Developer"],
-    angle: "Product",
-    platforms: ["iOS"],
-    stack: ["SwiftUI", "SwiftData", "AVFoundation", "Roboflow"],
-    team: "6 people",
-    duration: "1 month",
-    owned: [
-      "12 user interviews, observation sessions, and the personas built from them.",
-      "The concept tests that killed the tripod idea, and the pivot to photo-based counting.",
-      "Coordinating the 6-person team from concept to a TestFlight build.",
-      "Part of the SwiftUI front-end.",
-    ],
-    status: "testflight",
-    // TODO(brian): the repo is named "Croquette"; consider renaming it to match the product.
-    link: { kind: "github", url: "https://github.com/Bryy248/Croquette" },
-    demoVideo: "/videos/croqet-demo.mp4",
-    cover: null,
-    screen: "/images/projects/croqet/stitch-counter.png",
-    watchScreen: null,
-    accent: "sage",
     device: "iphone",
   },
 ];
