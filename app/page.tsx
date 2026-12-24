@@ -5,6 +5,7 @@ import { Process } from "@/components/home/process";
 import { Projects } from "@/components/home/projects";
 import { Skills } from "@/components/home/skills";
 import { Testimonials } from "@/components/home/testimonials";
+import { WhatIDo } from "@/components/home/what-i-do";
 import { SITE_URL, site } from "@/lib/site";
 
 const personJsonLd = {
@@ -29,6 +30,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <WhatIDo />
       <Process />
       <Projects />
       <Testimonials />

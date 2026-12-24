@@ -70,6 +70,83 @@ export const awards: readonly Award[] = [
   { place: "Finalist", event: "BRIN AIdeaNation", year: 2025, certificate: "/docs/cert-brin-aideanation.pdf" },
 ];
 
+type Proof = { label: string; href: string };
+
+type Capability = { title: string; body: string; proof: readonly Proof[] };
+
+type CapabilityLane = { title: string; kind: "product" | "engineering"; items: readonly Capability[] };
+
+/** "What I do": each claim links to the case study section that backs it. */
+export const capabilityLanes: readonly CapabilityLane[] = [
+  {
+    title: "Product",
+    kind: "product",
+    items: [
+      {
+        title: "User research",
+        body: "Interviews, field observation, and personas before any screen gets drawn.",
+        proof: [
+          { label: "rèlic", href: "/projects/relic#research" },
+          { label: "Croqet", href: "/projects/croqet#research" },
+        ],
+      },
+      {
+        title: "Concept testing",
+        body: "Testing ideas early, and dropping the ones that fail.",
+        proof: [
+          { label: "rèlic", href: "/projects/relic#decisions-and-trade-offs" },
+          { label: "Croqet", href: "/projects/croqet#decisions-and-trade-offs" },
+        ],
+      },
+      {
+        title: "PRDs and metrics",
+        body: "A core hypothesis, a target for each objective, and acceptance criteria the team can test.",
+        proof: [{ label: "Croqet", href: "/projects/croqet#results" }],
+      },
+      {
+        title: "Leading the team",
+        body: "Splitting the work, keeping it moving, and calling a pivot early.",
+        proof: [
+          { label: "Heace", href: "/projects/heace#results" },
+          { label: "Croqet", href: "/projects/croqet#reflection" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "iOS",
+    kind: "engineering",
+    items: [
+      {
+        title: "SwiftUI apps",
+        body: "iPhone, iPad, and Apple Watch, with one app live on the App Store.",
+        proof: [
+          { label: "rèlic", href: "/projects/relic#solution" },
+          { label: "Heace", href: "/projects/heace#solution" },
+        ],
+      },
+      {
+        title: "Realtime sync",
+        body: "Live scrapbook editing over Supabase Realtime, with CloudKit snapshots for catch-up.",
+        proof: [{ label: "rèlic", href: "/projects/relic#architecture" }],
+      },
+      {
+        title: "On-device ML",
+        body: "An adaptive noise gate and the pipeline spec around a Core ML cough model.",
+        proof: [{ label: "Coughie", href: "/projects/coughie#architecture" }],
+      },
+      {
+        title: "Apple frameworks",
+        body: "HealthKit, Live Activities, PencilKit, and AVFoundation.",
+        proof: [
+          { label: "Coughie", href: "/projects/coughie#solution" },
+          { label: "rèlic", href: "/projects/relic#solution" },
+        ],
+      },
+    ],
+  },
+];
+
 type ProcessStep = { step: string; title: string; body: string; example: string };
 
 export const processSteps: readonly ProcessStep[] = [
