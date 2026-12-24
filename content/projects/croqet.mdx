@@ -1,25 +1,30 @@
 ## TL;DR
 
 <TLDR>
-Crochet beginners kept losing count and guessing the next stitch. As Project Manager and Product Owner, I led the team from 12 user interviews, through a first concept that failed testing, to a SwiftUI prototype that checks stitch counts and points to the next hole.
+Crochet beginners can't tell if what they made is right, and they lose the next hole once rows stack up. As Project Manager and Product Owner, I led the team from 12 user interviews, through a first concept that failed testing, to a SwiftUI prototype that checks stitch counts and points to the next hole.
 </TLDR>
 
 ## Problem
 
-Crochet is hard to learn on your own. Beginners trip over two small things. They lose track of how many stitches they've made, and they don't know which hole the next stitch goes into. So they guess, and every wrong guess makes them trust their own hands a little less.
+Crochet is hard to learn on your own. Beginners don't only lose count. They can't tell whether what they made is right. Is the count what the pattern asks for? Is the stitch in the right place?
+
+One row is easy. It gets hard with double crochet, or when you start working on top of a row you already made. The holes are harder to see, and finding the next one turns into guessing. The worst moment is after a break. You pick the piece back up, want to check that everything so far is right, and have nobody to ask. So beginners guess, and every wrong guess makes them trust their own hands a little less.
 
 ## Research
 
 I didn't want to guess what beginners needed, so I started with people who crochet. I interviewed 12 of them, some on their first project and some with years of practice, to see where the struggle starts and when it goes away.
 
-Interviews only tell you what people remember. So I also watched beginners and practitioners crochet side by side, and noted where their hands paused and where the guessing started. Then I picked up a hook myself. Losing count in my own rows taught me more than any transcript.
+Interviews only tell you what people remember. So I went to crochet classes and watched. One question came up over and over. Students kept bringing their piece to the tutor to ask if it was right and if the count matched. In a class, the tutor is the check. At home, beginners have none.
+
+I also watched beginners and practitioners crochet side by side, and noted where their hands paused and where the guessing started. Then I picked up a hook myself. Losing count in my own rows taught me more than any transcript.
 
 From these sessions we built user personas and mapped the pain points beginners hit in their first projects.
 
 ## Insight
 
-- **Losing count** of stitches came up again and again.
-- **Not knowing which hole comes next** left beginners guessing, and wrong guesses hurt their confidence.
+- **Beginners need a check, not only a counter.** What they want to know is "is this right?", the same question they bring to a tutor.
+- **A wrong count gives the mistake away.** If the count doesn't match what they planned, something went wrong in that row, so the count doubles as a correctness check.
+- **The next hole gets lost once rows stack up,** with double crochet, and after a pause. That's when beginners start guessing.
 
 ## Decisions & trade-offs
 
@@ -32,7 +37,9 @@ From these sessions we built user personas and mapped the pain points beginners 
   ]}
   choice="Photo-based stitch counting and next-hole guidance"
 >
-  Concept testing showed that people crochet in spare moments, lying in bed or on the way somewhere. Nobody sets up a tripod for that. Polishing the concept would have meant perfecting the wrong answer, so we went back to the two problems, losing count and finding the next hole. The new design only needs a photo of the piece, and we tested it again before building it.
+  The tripod concept aimed at the right pain. It acted like the tutor, watching and telling the user whether they were doing it right. But concept testing showed that people crochet in spare moments, lying in bed or on the way somewhere. Nobody sets up a tripod for that.
+
+  So we kept the job and changed the moment. Beginners don't need a check on every movement. They need one when they stop and wonder if the piece is right, and a photo is enough for that. The photo gives the count. If it doesn't match the row's target, the user knows straight away that something is off. We tested the new design again before building it.
 </Decision>
 
 ## Solution
@@ -40,8 +47,8 @@ From these sessions we built user personas and mapped the pain points beginners 
 Croqet splits a crochet project into rows and helps at the two moments beginners get stuck. I also built part of the SwiftUI front-end.
 
 - **Projects and rows.** Set the project length in chains, add rows with their stitch type, and work through them in order. Each row shows its progress against the target.
-- **Stitch Counter.** Marks each stitch on a photo of the piece and checks the count against the row's target.
-- **Next Hole Finder.** Points to where the next stitch goes.
+- **Stitch Counter.** Marks each stitch on a photo of the piece and checks the count against the row's target. When the count comes up short, the stitches without a mark show where to look.
+- **Next Hole Finder.** Points to where the next stitch goes, for when the rows stack up or the user comes back after a break.
 
 <ImageGallery
   label="Croqet screenshots"
@@ -89,7 +96,7 @@ The code is on [GitHub](https://github.com/Bryy248/Croquette).
 
 ## Results
 
-- Concept testing killed the tripod concept because it didn't fit how people crochet.
+- Concept testing killed the tripod concept because it didn't fit how people crochet. The pain it targeted, "is this right?", carried over to the photo-based design.
 - The second solution held up in testing and became a working SwiftUI app.
 - A team of 6 built it in one month and shipped it to testers on TestFlight.
 

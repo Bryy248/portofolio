@@ -147,9 +147,9 @@ export const projects: readonly Project[] = [
     title: "Croqet",
     summary:
       "An iOS app for crochet beginners that checks the stitch count from a photo and shows where the next stitch goes.",
-    problem: "Crochet beginners lose count of stitches and don't know which hole comes next.",
+    problem: "Crochet beginners can't tell if their piece is right, and lose the next hole once rows stack up.",
     highlights: {
-      product: "Killed the tripod concept after testing and pivoted to photo-based stitch counting.",
+      product: "Killed the tripod concept after testing, but kept its job: a photo check that tells beginners if the row is right.",
       engineering: "Photos go to a Roboflow detection model; projects and rows live on-device in SwiftData.",
     },
     roles: ["Project Manager", "Product Owner", "iOS Developer"],
