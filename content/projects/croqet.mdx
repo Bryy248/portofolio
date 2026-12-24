@@ -100,9 +100,24 @@ The code is on [GitHub](https://github.com/Bryy248/Croquette).
 - The second solution held up in testing and became a working SwiftUI app.
 - A team of 6 built it in one month and shipped it to testers on TestFlight.
 
-<Todo>Add usability numbers: how many testers used the TestFlight build, the task success rate, and a SUS score if you ran one. Add the TestFlight link if it's still active.</Todo>
+- The deadline left no room for usability testing, so there are no task success numbers yet. The PRD below sets the targets those tests should hit.
 
-<Todo>Add one product artifact: a PRD excerpt, a prioritization table (MoSCoW or RICE), an affinity map, or a concept comparison.</Todo>
+### From the PRD
+
+I wrote a PRD for the MVP: background, metrics, scope, requirements, acceptance criteria, and 14 test cases. The core hypothesis came straight from the class observation:
+
+> We believe crochet beginners will stop and photograph their piece to check it, because they want to know if it's right without a tutor. We'll know when 80% of beginners check a row's count with Stitch Counter without help.
+
+Each objective got one metric and a target. The guardrail keeps the check from getting in the way of crocheting.
+
+| Objective | Metric | Target |
+|---|---|---|
+| Beginners can check on their own whether their work is right, without a tutor | Beginners who check one row's count with Stitch Counter without help | 80% |
+| Checking stays quick (guardrail) | Time from opening the camera to seeing the count | Under 15 seconds |
+| Beginners catch mistakes in the same row they made them | Checks that show fewer stitches than the target and lead the beginner to fix that row | 70% |
+| Beginners can find the next hole on their own | Beginners who put the next stitch in the right hole after using Next Hole Finder, on a double crochet row or after a break | 80% |
+
+Two things stayed out of v1 on purpose. Detection runs on the Roboflow API, because collecting our own dataset and training an on-device model would have taken far longer than a month. Accounts and sync waited too, since beginners usually crochet with one phone.
 
 ## Reflection
 
